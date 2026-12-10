@@ -900,6 +900,47 @@ h2 {
   background-color: var(--emerald);
 }
 
+.directions-block {
+  margin-top: clamp(40px, 5vw, 60px);
+}
+
+.directions-grid {
+  display: grid;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.direction-item {
+  padding-top: 18px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.direction-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--emerald);
+  margin-bottom: 8px;
+}
+
+.direction-item h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.direction-item p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
 /* ---------- Экран 6: Конверсия (единственная акцентная карточка) ---------- */
 .join-section {
   padding: clamp(56px, 7vw, 96px) 0;
@@ -1269,6 +1310,11 @@ h2 {
   .coach-head {
     grid-template-columns: 112px 1fr;
     gap: 16px;
+  }
+
+  .directions-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
   }
 }
 
