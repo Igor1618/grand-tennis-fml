@@ -1289,8 +1289,16 @@ h2 {
 
 /* ---------- Мобильные поправки для узких экранов ---------- */
 @media (max-width: 519px) {
+  .brand {
+    gap: 8px;
+  }
+
   .brand-logo {
-    height: 34px;
+    height: 30px;
+  }
+
+  .brand-label strong {
+    font-size: 0.84rem;
   }
 
   .brand-label span {
