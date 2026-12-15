@@ -797,6 +797,182 @@ h2 {
   color: var(--ink);
 }
 
+/* ---------- Живые фото и галерея ---------- */
+.photo-zoom-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.photo-zoom-btn img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-zoom-btn:hover img,
+.photo-zoom-btn:focus-visible img {
+  transform: scale(1.03);
+}
+
+.gallery-section {
+  padding: clamp(56px, 7vw, 96px) 0 0;
+  background-color: var(--chalk);
+}
+
+.gallery-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 32px;
+  margin-bottom: clamp(26px, 4vw, 40px);
+}
+
+.gallery-head h2 {
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.gallery-lead {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  max-width: 46ch;
+}
+
+.gallery-bento {
+  display: grid;
+  gap: 16px;
+}
+
+.gallery-row {
+  display: grid;
+  gap: 16px;
+}
+
+.gallery-card {
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--obsidian);
+}
+
+.gallery-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  text-align: left;
+  color: var(--ink-light);
+}
+
+.gallery-trigger img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 26%;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-card-portrait .gallery-trigger img {
+  aspect-ratio: 4 / 5;
+  object-position: center 15%;
+}
+
+.gallery-trigger:hover img,
+.gallery-trigger:focus-visible img {
+  transform: scale(1.03);
+}
+
+.gallery-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 40px 18px 15px;
+  background: linear-gradient(180deg, rgba(7, 26, 20, 0) 0%, rgba(7, 26, 20, 0.84) 100%);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-light);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(5, 16, 12, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 36px);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 247, 242, 0.32);
+  background: rgba(7, 26, 20, 0.8);
+  color: var(--ink-light);
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-close:hover {
+  border-color: var(--volt);
+  color: var(--volt);
+}
+
+.lightbox-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: min(1160px, 94vw);
+}
+
+.lightbox-figure img {
+  max-width: 100%;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+
+.lightbox-figure figcaption {
+  color: var(--ink-light);
+  font-size: 0.96rem;
+  text-align: center;
+  max-width: 64ch;
+}
+
 /* ---------- Секция Тренеры ---------- */
 .coaches-section {
   padding: clamp(56px, 7vw, 96px) 0 0;
@@ -1354,6 +1530,24 @@ h2 {
   .directions-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
+  }
+
+  .gallery-row-top {
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  .gallery-row-top .gallery-trigger img {
+    aspect-ratio: auto;
+    height: clamp(260px, 32vw, 410px);
+  }
+
+  .gallery-row-bottom {
+    grid-template-columns: 1fr 1fr 0.78fr;
+  }
+
+  .gallery-row-bottom .gallery-trigger img {
+    aspect-ratio: auto;
+    height: clamp(220px, 26vw, 340px);
   }
 }
 

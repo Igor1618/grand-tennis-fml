@@ -18,7 +18,7 @@
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=20261211">
+  <link rel="stylesheet" href="styles.css?v=20261215">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к содержанию</a>
@@ -46,6 +46,7 @@
       <nav class="site-nav" aria-label="Разделы страницы">
         <a href="#why">Зачем теннис</a>
         <a href="#group">О группе</a>
+        <a href="#gallery">Фото</a>
         <a href="#coaches">Тренеры</a>
         <a href="#faq">Вопросы</a>
       </nav>
@@ -65,6 +66,7 @@
         <a href="#why">Зачем теннис</a>
         <a href="#perspectives">Школьнику и родителю</a>
         <a href="#group">Группы и старт в ФМЛ</a>
+        <a href="#gallery">Фото с тренировок</a>
         <a href="#coaches">Тренеры</a>
         <a href="#faq">Вопросы</a>
         <div class="mobile-nav-actions">
@@ -196,37 +198,61 @@
 
           <div class="reasons-media">
             <figure class="editorial-photo editorial-photo-tall">
-              <img
-                src="assets/images/group-play.jpg"
-                alt="Воспитанники кировского теннисного клуба «Гранд» на зелёном корте с ракетками и корзиной мячей"
-                width="1800"
-                height="1350"
-                loading="lazy"
-                decoding="async"
+              <button
+                type="button"
+                class="photo-zoom-btn"
+                data-lightbox-src="assets/images/group-play.jpg?v=20261215"
+                data-lightbox-caption="Ребята клуба «Гранд» на зелёно-терракотовом корте в Кирове"
+                aria-label="Открыть фото: ребята клуба Гранд на корте"
               >
-              <figcaption>Настоящие тренировки клуба «Гранд» в Кирове: группы по возрасту и уровню подготовки</figcaption>
+                <img
+                  src="assets/images/group-play.jpg?v=20261215"
+                  alt="Ребята теннисного клуба «Гранд» разного возраста на зелёно-терракотовом корте"
+                  width="1600"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </button>
+              <figcaption>Ребята клуба «Гранд» на корте в Кирове: группы по возрасту и уровню подготовки</figcaption>
             </figure>
 
             <div class="photo-pair">
               <figure class="editorial-photo">
-                <img
-                  src="assets/images/court-action.jpg"
-                  alt="Две юные теннисистки разыгрывают мяч через сетку в крытом зале"
-                  width="1080"
-                  height="828"
-                  loading="lazy"
-                  decoding="async"
+                <button
+                  type="button"
+                  class="photo-zoom-btn"
+                  data-lightbox-src="assets/images/court-action.jpg?v=20261215"
+                  data-lightbox-caption="Подача и игровой розыгрыш через сетку на открытом корте"
+                  aria-label="Открыть фото: подача и игровой розыгрыш через сетку"
                 >
+                  <img
+                    src="assets/images/court-action.jpg?v=20261215"
+                    alt="Подача и игровой розыгрыш через сетку на терракотовом корте"
+                    width="1400"
+                    height="1050"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </button>
               </figure>
               <figure class="editorial-photo">
-                <img
-                  src="assets/images/racket-detail.jpg"
-                  alt="Теннисисты клуба «Гранд» у сетки с ракетками и мячами на занятии в зале"
-                  width="1280"
-                  height="960"
-                  loading="lazy"
-                  decoding="async"
+                <button
+                  type="button"
+                  class="photo-zoom-btn"
+                  data-lightbox-src="assets/images/racket-detail.jpg?v=20261215"
+                  data-lightbox-caption="Тренировка группы в крытом зале на синем хард-корте"
+                  aria-label="Открыть фото: тренировка в крытом зале"
                 >
+                  <img
+                    src="assets/images/racket-detail.jpg?v=20261215"
+                    alt="Тренировка группы в крытом зале на синем хард-корте"
+                    width="1400"
+                    height="1050"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </button>
               </figure>
             </div>
           </div>
@@ -329,6 +355,127 @@
       </div>
     </section>
 
+    <!-- Живые кадры с тренировок и турниров -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="gallery-head">
+          <div>
+            <p class="section-eyebrow">Живые кадры · ТК «Гранд»</p>
+            <h2>Атмосфера тренировок и&nbsp;турниров</h2>
+          </div>
+          <p class="gallery-lead">
+            Никаких стоков: настоящие занятия на открытых и крытых кортах, команда, первые кубки и улыбки ребят. Нажмите на любое фото, чтобы открыть крупнее.
+          </p>
+        </div>
+
+        <div class="gallery-bento">
+          <div class="gallery-row gallery-row-top">
+            <figure class="gallery-card">
+              <button
+                type="button"
+                class="gallery-trigger"
+                data-lightbox-src="assets/images/gallery-team.jpg"
+                data-lightbox-caption="Оба тренера ТК «Гранд» и ребята после тренировки на корте"
+                aria-label="Открыть фото: тренеры и команда ТК Гранд на корте"
+              >
+                <img
+                  src="assets/images/gallery-team.jpg"
+                  alt="Главный и старший тренеры ТК «Гранд» с воспитанниками на зелёно-терракотовом корте"
+                  width="1600"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <span class="gallery-caption">Оба тренера ТК «Гранд» и команда после тренировки</span>
+              </button>
+            </figure>
+
+            <figure class="gallery-card">
+              <button
+                type="button"
+                class="gallery-trigger"
+                data-lightbox-src="assets/images/gallery-winners.jpg"
+                data-lightbox-caption="Воспитанники клуба с кубками, медалями и грамотами турниров"
+                aria-label="Открыть фото: воспитанники с кубками и медалями"
+              >
+                <img
+                  src="assets/images/gallery-winners.jpg"
+                  alt="Тренеры и воспитанники клуба «Гранд» с кубками, медалями и грамотами"
+                  width="1600"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <span class="gallery-caption">Призёры и победители турниров с наградами</span>
+              </button>
+            </figure>
+          </div>
+
+          <div class="gallery-row gallery-row-bottom">
+            <figure class="gallery-card">
+              <button
+                type="button"
+                class="gallery-trigger"
+                data-lightbox-src="assets/images/gallery-school.jpg"
+                data-lightbox-caption="Группы школьников и подростков со старшим тренером на открытом хард-корте"
+                aria-label="Открыть фото: группа школьников на синем корте"
+              >
+                <img
+                  src="assets/images/gallery-school.jpg"
+                  alt="Старший тренер Алексей Манин и группа школьников на синем хард-корте"
+                  width="1600"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <span class="gallery-caption">Группы школьников на открытом хард-корте</span>
+              </button>
+            </figure>
+
+            <figure class="gallery-card">
+              <button
+                type="button"
+                class="gallery-trigger"
+                data-lightbox-src="assets/images/gallery-bench.jpg"
+                data-lightbox-caption="Пауза между геймами: ракетки, сумки и своя компания на корте"
+                aria-label="Открыть фото: пауза между геймами на корте"
+              >
+                <img
+                  src="assets/images/gallery-bench.jpg"
+                  alt="Юные теннисистки на скамейке с ракетками и сумками во время перерыва на корте"
+                  width="1400"
+                  height="1050"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <span class="gallery-caption">Своя компания и живая атмосфера на корте</span>
+              </button>
+            </figure>
+
+            <figure class="gallery-card gallery-card-portrait">
+              <button
+                type="button"
+                class="gallery-trigger"
+                data-lightbox-src="assets/images/gallery-cup.jpg"
+                data-lightbox-caption="Первые кубки, медали и дипломы на соревнованиях"
+                aria-label="Открыть фото: воспитанница клуба с кубком, медалью и дипломом"
+              >
+                <img
+                  src="assets/images/gallery-cup.jpg"
+                  alt="Воспитанница теннисного клуба «Гранд» с кубком, медалью и дипломом у сетки"
+                  width="1137"
+                  height="1400"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <span class="gallery-caption">Первые кубки и медали</span>
+              </button>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Экран 6: Тренеры клуба «Гранд» -->
     <section class="coaches-section" id="coaches">
       <div class="container">
@@ -367,10 +514,10 @@
             <div class="coach-head">
               <div class="coach-photo">
                 <img
-                  src="assets/images/coach-alexey.jpg"
+                  src="assets/images/coach-alexey.jpg?v=20261215"
                   alt="Старший тренер по большому теннису Манин Алексей Николаевич"
-                  width="420"
-                  height="420"
+                  width="600"
+                  height="600"
                   loading="lazy"
                   decoding="async"
                 >
@@ -548,6 +695,15 @@
   <!-- Короткое уведомление -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=20261211"></script>
+  <!-- Лайтбокс для просмотра фотографий крупно -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Закрыть фотографию">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js?v=20261215"></script>
 </body>
 </html>

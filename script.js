@@ -210,9 +210,55 @@ const SITE_CONFIG = {
     });
   }
 
+  function initLightbox() {
+    const modal = document.getElementById('lightbox');
+    const imgEl = document.getElementById('lightbox-img');
+    const capEl = document.getElementById('lightbox-caption');
+    const closeBtn = document.getElementById('lightbox-close');
+    if (!modal || !imgEl || !capEl || !closeBtn) return;
+
+    let lastTrigger = null;
+
+    const close = () => {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      imgEl.removeAttribute('src');
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
+    };
+
+    document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-lightbox-src') || '';
+        const caption = btn.getAttribute('data-lightbox-caption') || '';
+        if (!src) return;
+        lastTrigger = btn;
+        imgEl.setAttribute('src', src);
+        imgEl.setAttribute('alt', caption);
+        capEl.textContent = caption;
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      });
+    });
+
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) close();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !modal.hidden) {
+        close();
+      }
+    });
+  }
+
   hydrateContacts();
   initHeaderAndStickyBar();
   initMobileMenu();
   initCopyAndShare();
   initFaq();
+  initLightbox();
 })();
