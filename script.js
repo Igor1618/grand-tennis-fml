@@ -16,10 +16,52 @@ const SITE_CONFIG = {
   ],
   locationShort: 'г. Киров, в здании ФМЛ (пр. Строителей, 29, район ул. Солнечной)',
   vkPhrase: 'Здравствуйте! Хотим записаться на большой теннис в ТК «Гранд» в ФМЛ (возраст __ лет, уровень — с нуля). Подскажите, пожалуйста, расписание и условия.',
+  // Впишите номер счётчика Яндекс.Метрики (например, 99123456) — он подключится автоматически с Вебвизором и целями
+  metrikaId: null,
 };
 
 (function initLanding() {
   'use strict';
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const utmSource = (urlParams.get('utm_source') || 'direct').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'direct';
+
+  function initMetrika() {
+    const id = SITE_CONFIG.metrikaId;
+    if (!id) return;
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+      m[i].l = 1 * new Date();
+      k = e.createElement(t);
+      a = e.getElementsByTagName(t)[0];
+      k.async = 1;
+      k.src = r;
+      if (a && a.parentNode) a.parentNode.insertBefore(k, a);
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+    window.ym(id, 'init', {
+      clickmap: true,
+      trackLinks: true,
+      accurateTrackBounce: true,
+      webvisor: true,
+    });
+  }
+
+  function trackGoal(goalName, detail) {
+    try {
+      if (SITE_CONFIG.metrikaId && typeof window.ym === 'function') {
+        window.ym(SITE_CONFIG.metrikaId, 'reachGoal', goalName, { src: utmSource, detail: detail || '' });
+      }
+      const url = `assets/p.gif?ev=${encodeURIComponent(goalName)}&src=${encodeURIComponent(utmSource)}${detail ? `&d=${encodeURIComponent(detail)}` : ''}&t=${Date.now()}`;
+      if (window.fetch) {
+        window.fetch(url, { method: 'GET', keepalive: true, cache: 'no-store', credentials: 'omit' }).catch(() => {});
+      } else {
+        const img = new Image();
+        img.src = url;
+      }
+    } catch (_err) {
+      // Игнорируем ошибки трекинга, чтобы не мешать интерфейсу
+    }
+  }
 
   let toastTimer = null;
 
@@ -152,6 +194,7 @@ const SITE_CONFIG = {
     const phraseBtn = document.getElementById('copy-phrase-btn');
     if (phraseBtn) {
       phraseBtn.addEventListener('click', async () => {
+        trackGoal('copy_phrase');
         const ok = await copyToClipboard(SITE_CONFIG.vkPhrase);
         showToast(
           ok
@@ -164,6 +207,7 @@ const SITE_CONFIG = {
     document.querySelectorAll('[data-copy-phone]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const phone = btn.getAttribute('data-copy-phone') || '';
+        trackGoal('copy_phone', phone.slice(-4));
         const ok = await copyToClipboard(phone);
         showToast(ok ? `Номер ${phone} скопирован` : `Телефон: ${phone}`);
       });
@@ -172,10 +216,12 @@ const SITE_CONFIG = {
     const shareBtn = document.getElementById('share-page-btn');
     if (shareBtn) {
       shareBtn.addEventListener('click', async () => {
+        trackGoal('share_chat');
+        const shareUrl = 'https://fml-tennis.ru/?utm_source=share_btn';
         const payload = {
           title: 'Большой теннис в ФМЛ · Киров (дети от 4 лет и взрослые)',
           text: 'Большой теннис прямо в ФМЛ (группы по возрасту от 4 лет и для взрослых, можно с нуля) с ТК «Гранд».',
-          url: window.location.href,
+          url: shareUrl,
         };
 
         if (navigator.share) {
@@ -187,7 +233,7 @@ const SITE_CONFIG = {
           }
         }
 
-        const ok = await copyToClipboard(window.location.href);
+        const ok = await copyToClipboard(shareUrl);
         showToast(
           ok
             ? 'Ссылка скопирована — можно отправлять в чат класса!'
@@ -195,6 +241,24 @@ const SITE_CONFIG = {
         );
       });
     }
+  }
+
+  function initClickTracking() {
+    document.querySelectorAll('[data-vk-link]').forEach((el) => {
+      el.addEventListener('click', () => trackGoal('click_vk'));
+    });
+    document.querySelectorAll('[data-phone-primary]').forEach((el) => {
+      el.addEventListener('click', () => trackGoal('click_phone', '8404'));
+    });
+    document.querySelectorAll('[data-phone-secondary]').forEach((el) => {
+      el.addEventListener('click', () => trackGoal('click_phone', '1704'));
+    });
+    document.querySelectorAll('[data-lightbox-src]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const src = (el.getAttribute('data-lightbox-src') || '').split('/').pop().split('?')[0];
+        trackGoal('open_photo', src);
+      });
+    });
   }
 
   function initFaq() {
@@ -455,7 +519,9 @@ const SITE_CONFIG = {
     window.addEventListener('resize', onScroll, { passive: true });
   }
 
+  initMetrika();
   hydrateContacts();
+  initClickTracking();
   initHeaderAndStickyBar();
   initMobileMenu();
   initCopyAndShare();
